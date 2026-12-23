@@ -33,3 +33,9 @@ Thumbs.db
 
 # Logs
 *.log
+
+# Generated analytical datasets
+/outputs/processed/
+
+# Local notebook checkpoints
+**/.ipynb_checkpoints/

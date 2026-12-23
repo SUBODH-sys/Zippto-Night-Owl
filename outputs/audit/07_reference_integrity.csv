@@ -1,0 +1,6 @@
+﻿Reference Table,Reference Rows,Unique Keys,Duplicate Keys,Missing Keys,Unmatched Orders,Match %
+Customers,42000,42000,0,0,0,100.0
+Stores,28,28,0,0,0,100.0
+Riders,240,240,0,0,0,100.0
+Experiment Assignment,42000,42000,0,0,0,100.0
+Rider Hourly Cost,24,24,0,0,0,100.0

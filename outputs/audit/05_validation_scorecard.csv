@@ -1,0 +1,23 @@
+﻿Validation Check,Result
+Unique delivered order IDs,PASS
+Only delivered orders,PASS
+No test records,PASS
+Four standardized cities,PASS
+Complete IST timestamps,PASS
+Correct timezone,PASS
+Complete reporting weeks,PASS
+No pre-launch night orders,PASS
+All refunds integrated,PASS
+Refund amount reconciled,PASS
+All net GMV values non-negative,PASS
+Financial totals reconciled,PASS
+No missing mandatory fields,PASS
+All reference keys matched,PASS
+Unique reference keys,PASS
+Complete experiment population,PASS
+Night store eligibility verified,PASS
+Complete rider cost coverage,PASS
+Complete store-night calendar,PASS
+All cleaning stages reconciled,PASS
+Promo and discount consistency,PASS
+Refund timestamp consistency,PASS

@@ -1,0 +1,20 @@
+﻿Metric,Value
+Raw transaction rows,340249
+Duplicate rows removed,3702
+Test records removed,900
+Cancelled orders excluded,8661
+Refunds consolidated,10005
+Cleaned delivered orders,316981
+Unique ordering customers,40334
+Registered customers,42000
+Operating cities,4
+Stores,28
+Riders,240
+Night-enabled stores,16
+Post-launch store-nights,896
+Post-launch orders,173726
+Night orders,29343
+Raw UTC timestamp rows,102224
+City labels corrected,102359
+Financial exceptions flagged,275
+Validation checks passed,22

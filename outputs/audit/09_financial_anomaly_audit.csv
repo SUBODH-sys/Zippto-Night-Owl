@@ -1,0 +1,9 @@
+﻿Quality Check,Affected Rows,Affected %
+Zero or negative GMV,0,0.0
+Negative discount,0,0.0
+Discount exceeds GMV,0,0.0
+Negative delivery fee,0,0.0
+Negative refund amount,0,0.0
+Refund exceeds GMV,0,0.0
+Negative net GMV,0,0.0
+Refund exceeds discounted GMV,275,0.0868

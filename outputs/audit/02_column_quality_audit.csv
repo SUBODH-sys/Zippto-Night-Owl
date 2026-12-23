@@ -1,0 +1,16 @@
+﻿Column,Data Type,Non-Null Count,Missing Count,Missing %,Unique Values
+order_id,str,340249,0,0.0,336547
+customer_id,str,340249,0,0.0,40403
+store_id,str,340249,0,0.0,28
+rider_id,str,340249,0,0.0,240
+city,str,340249,0,0.0,13
+created_at,str,340249,0,0.0,333070
+source_system,str,340249,0,0.0,2
+status,str,340249,0,0.0,3
+gmv,float64,340249,0,0.0,105242
+discount,float64,340249,0,0.0,5120
+delivery_fee,float64,340249,0,0.0,3
+promo_code,str,59350,280899,82.56,2
+promised_minutes,int64,340249,0,0.0,2
+delivered_minutes,float64,321328,18921,5.56,24
+is_test,bool,340249,0,0.0,2

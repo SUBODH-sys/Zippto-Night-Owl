@@ -1,0 +1,15 @@
+﻿Issue,Audit Stage,Affected Count,Treatment
+Exact duplicate rows,Raw,1133,Removed redundant records by validated order ID
+Non-identical duplicate pairs,Raw,2569,Standardized city and timestamps before deduplication
+UTC timestamps,Raw,102224,Converted UTC timestamps to Asia/Kolkata
+Inconsistent city labels,Raw,102359,Standardized using validated store reference
+Test transactions,Deduplicated,900,Excluded using is_test flag
+Cancelled orders,Non-test,8661,Excluded from delivered order analysis
+Separate negative refund records,Non-test,10005,Linked to original delivery using -R suffix
+Missing raw promo codes,Raw,280899,Investigated by status and discount usage
+Missing delivery times,Raw,18921,Confirmed restricted to refunds and cancellations
+Missing promo codes on valid deliveries,Cleaned,259991,Verified zero discount and derived NO_PROMO
+Missing refund timestamps,Cleaned,306976,Preserved for orders without refunds
+Refund exceeds discounted GMV,Cleaned,275,Retained and flagged for financial transparency
+Refunds beyond reporting period,Non-test,36,Attributed to original order timestamp
+Zero-order store-nights,Store calendar,0,Complete operating calendar validated

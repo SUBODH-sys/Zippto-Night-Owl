@@ -1,0 +1,5 @@
+﻿city_clean,enabled_stores,total_store_nights,zero_order_nights,total_night_orders,total_store_cost,avg_orders_per_store_night,store_cost_per_order
+Bengaluru,4,224,0,10070,515200.0,44.955357142857146,51.16186693147964
+Gurugram,4,224,0,5239,515200.0,23.388392857142858,98.33937774384424
+Hyderabad,4,224,0,5061,515200.0,22.59375,101.79806362378976
+Mumbai,4,224,0,8973,515200.0,40.058035714285715,57.41669452802853

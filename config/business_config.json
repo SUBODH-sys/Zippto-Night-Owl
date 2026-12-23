@@ -1,0 +1,27 @@
+{
+    "project": "Zippto Night Owl",
+    "dataset_version": "1.1",
+    "timezone": "Asia/Kolkata",
+    "reporting_period": {
+        "start": "2026-08-03T00:00:00+05:30",
+        "launch": "2026-09-28T00:00:00+05:30",
+        "end_exclusive": "2026-11-23T00:00:00+05:30"
+    },
+    "night_window": {
+        "start_hour_inclusive": 0,
+        "end_hour_exclusive": 4
+    },
+    "cost_sheet": {
+        "gross_margin_on_goods": 0.22,
+        "packaging_cost_per_order": 7.0,
+        "night_store_cost_per_store_per_night_inr": 2300.0,
+        "notes": "Net revenue = 22% of (GMV - discount) + delivery fee. Night store cost applies to night-enabled stores for every night (00:00-04:00 IST) since launch, spread over that store-night's orders."
+    },
+    "business_definitions": {
+        "net_gmv": "GMV minus refund amount",
+        "net_revenue": "22% of (GMV - discount) + delivery fee",
+        "on_time": "Delivered minutes <= promised minutes",
+        "refund_attribution": "Original delivered order timestamp",
+        "experiment_denominator": "All assigned users in each group"
+    }
+}

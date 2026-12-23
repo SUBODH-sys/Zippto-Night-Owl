@@ -1,0 +1,4 @@
+﻿promo_category,total_orders,total_gmv,total_discount,average_discount,minimum_discount,maximum_discount,effective_discount_pct
+NIGHT15,5317,2511379.2,318078.94,59.823009215723154,10.95,75.0,12.665508259366007
+NO_PROMO,259991,147334606.55,0.0,0.0,0.0,0.0,0.0
+SAVE15,51673,29785220.45,3389281.87,65.5909637528303,13.94,75.0,11.37907263667743

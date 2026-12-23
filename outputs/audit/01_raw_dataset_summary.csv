@@ -1,0 +1,7 @@
+﻿Dataset,Rows,Columns,Total Missing Values,Exact Duplicate Rows,Memory (MB)
+Orders,340249,15,299820,1133,59.45
+Customers,42000,3,0,0,1.96
+Stores,28,3,0,0,0.0
+Riders,240,2,0,0,0.01
+Experiment Assignment,42000,3,0,0,2.04
+Rider Cost,24,2,0,0,0.0
