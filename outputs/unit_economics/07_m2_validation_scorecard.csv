@@ -1,0 +1,25 @@
+﻿check_id,validation_check,actual,expected,tolerance,status
+M2-01,Post-launch delivered orders,173726.0,173726.0,0.0,PASS
+M2-02,Night orders,29343.0,29343.0,0.0,PASS
+M2-03,Day orders,144383.0,144383.0,0.0,PASS
+M2-04,Independent financial mismatches,0.0,0.0,0.0,PASS
+M2-05,Night-enabled stores,16.0,16.0,0.0,PASS
+M2-06,Operating store-nights,896.0,896.0,0.0,PASS
+M2-07,Zero-order store-nights,0.0,0.0,0.0,PASS
+M2-08,Calendar fixed costs,2060800.0,2060800.0,0.01,PASS
+M2-09,Allocated fixed costs,2060799.9999999264,2060800.0,0.01,PASS
+M2-10,Day fixed costs,0.0,0.0,0.01,PASS
+M2-11,Night contribution identity,-631513.4295999979,-631513.4296003324,0.01,PASS
+M2-12,Day contribution identity,14030313.759200111,14030313.7592,0.01,PASS
+M2-13,Night variable cost per order,65.0,65.0,1e-06,PASS
+M2-14,Night contribution after fixed costs,-631513.4295999979,-631513.4295999999,0.01,PASS
+M2-15,City coverage,4.0,4.0,0.0,PASS
+M2-16,City-level night orders,29343.0,29343.0,0.0,PASS
+M2-17,Store-level night orders,29343.0,29343.0,0.0,PASS
+M2-18,City contribution reconciliation,-631513.4296,-631513.4295999979,0.01,PASS
+M2-19,Store contribution reconciliation,-631513.4295999999,-631513.4295999979,0.01,PASS
+M2-20,Weighted city CM per order,-21.521774515216578,-21.521774515216507,1e-06,PASS
+M2-21,Weighted store CM per order,-21.521774515216574,-21.521774515216507,1e-06,PASS
+M2-22,Minimum break-even orders,42308.0,42308.0,0.0,PASS
+M2-23,Additional break-even orders,12965.0,12965.0,0.0,PASS
+M2-24,Fixed cost recovery percentage,69.35590888975155,69.35590888975156,1e-06,PASS

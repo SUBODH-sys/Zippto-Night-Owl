@@ -1,0 +1,8 @@
+﻿metric,orders_checked,mismatches,max_abs_difference,status
+discounted_gmv,173726,0,0.0000000000,PASS
+goods_margin,173726,0,0.0000000000,PASS
+net_revenue,173726,0,0.0000000000,PASS
+rider_cost,173726,0,0.0000000000,PASS
+packaging_cost,173726,0,0.0000000000,PASS
+total_variable_cost,173726,0,0.0000000000,PASS
+contribution_before_fixed_cost,173726,0,0.0000000000,PASS

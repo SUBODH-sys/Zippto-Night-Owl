@@ -1,0 +1,456 @@
+﻿question_id,business_question,verified_answer,sql_query,sql_file,validation_checks,validation_status
+Q01,How many delivered orders are there after cleaning (all 16 weeks)?,"316,981 delivered orders","SELECT
+    COUNT(*) AS delivered_orders
+
+FROM orders",sql/01_delivered_orders.sql,1,PASS
+Q02,What is the net GMV (GMV minus refunds) by city since launch? Rank the cities.,"1. Bengaluru ₹32,123,771.74 | 2. Mumbai ₹29,164,027.49 | 3. Gurugram ₹17,017,372.66 | 4. Hyderabad ₹16,815,852.52","WITH totals AS (
+
+    SELECT
+        city_clean,
+
+        SUM(gmv_paise - refund_paise)
+            AS net_paise
+
+    FROM orders
+
+    WHERE is_post_launch
+
+    GROUP BY city_clean
+)
+
+SELECT
+    RANK() OVER (
+        ORDER BY net_paise DESC
+    ) AS city_rank,
+
+    city_clean,
+
+    net_paise / 100.0 AS net_gmv_inr
+
+FROM totals
+
+ORDER BY
+    city_rank,
+    city_clean",sql/02_city_net_gmv.sql,8,PASS
+Q03,What share of orders since launch are night orders (%)?,16.89%,"SELECT
+    COUNT(*) AS total_orders,
+
+    COUNT(*) FILTER (
+        WHERE is_night
+    ) AS night_orders,
+
+    100.0 * COUNT(*) FILTER (
+        WHERE is_night
+    ) / COUNT(*) AS night_share_pct
+
+FROM orders
+
+WHERE is_post_launch",sql/03_night_order_share.sql,1,PASS
+Q04,What is the average order value (GMV) of night orders and of day orders since launch?,Night: ₹475.08 | Day: ₹575.30,"SELECT
+    CASE
+        WHEN is_night THEN 'Night'
+        ELSE 'Day'
+    END AS period,
+
+    COUNT(*) AS orders_count,
+
+    AVG(gmv_paise) / 100.0 AS aov_inr
+
+FROM orders
+
+WHERE is_post_launch
+
+GROUP BY is_night
+
+ORDER BY is_night DESC",sql/04_average_order_value.sql,2,PASS
+Q05,What is the on-time % (delivered within the promised minutes) for night and for day orders since launch?,Night: 80.31% | Day: 66.58%,"SELECT
+    CASE
+        WHEN is_night THEN 'Night'
+        ELSE 'Day'
+    END AS period,
+
+    COUNT(*) AS total_orders,
+
+    COUNT(*) FILTER (
+        WHERE delivered_minutes <= promised_minutes
+    ) AS on_time_orders,
+
+    COUNT(*) FILTER (
+        WHERE delivered_minutes > promised_minutes
+    ) AS late_orders,
+
+    100.0 * COUNT(*) FILTER (
+        WHERE delivered_minutes <= promised_minutes
+    ) / COUNT(*) AS on_time_pct
+
+FROM orders
+
+WHERE is_post_launch
+
+GROUP BY is_night
+
+ORDER BY is_night DESC",sql/05_on_time_delivery.sql,2,PASS
+Q06,"What is the contribution margin per order for night and for day orders since launch (net revenue after discounts, minus rider cost, packaging and night store cost, including store-nights with no orders)?",Night: -₹21.52 | Day: ₹97.17,"WITH order_financials AS (
+
+    SELECT
+        o.is_night,
+
+        COUNT(*) AS total_orders,
+
+        SUM(
+            ((o.gmv_paise - o.discount_paise) / 100.0)
+            * 0.22
+            + o.delivery_fee
+        ) AS total_net_revenue,
+
+        SUM(
+            r.rider_cost_per_order + 7.0
+        ) AS total_variable_cost,
+
+        COUNT(*) FILTER (
+            WHERE r.rider_cost_per_order IS NULL
+        ) AS missing_rider_costs
+
+    FROM orders AS o
+
+    LEFT JOIN rider_cost AS r
+        ON o.order_hour = r.hour
+
+    WHERE o.is_post_launch
+
+    GROUP BY o.is_night
+),
+
+calendar_costs AS (
+
+    SELECT
+        SUM(night_store_cost) AS night_fixed_cost
+
+    FROM store_nights
+),
+
+period_financials AS (
+
+    SELECT
+        f.*,
+
+        CASE
+            WHEN f.is_night THEN c.night_fixed_cost
+            ELSE 0.0
+        END AS total_fixed_cost
+
+    FROM order_financials AS f
+
+    CROSS JOIN calendar_costs AS c
+)
+
+SELECT
+    CASE
+        WHEN is_night THEN 'Night'
+        ELSE 'Day'
+    END AS period,
+
+    total_orders,
+    total_net_revenue,
+    total_variable_cost,
+    total_fixed_cost,
+    missing_rider_costs,
+
+    total_net_revenue
+        - total_variable_cost
+        - total_fixed_cost
+        AS total_contribution,
+
+    (
+        total_net_revenue
+        - total_variable_cost
+        - total_fixed_cost
+    ) / total_orders AS cm_per_order
+
+FROM period_financials
+
+ORDER BY is_night DESC",sql/06_contribution_margin.sql,2,PASS
+Q07,Which city has the most negative contribution margin per night order?,Hyderabad: -₹52.14 per night order,"WITH city_orders AS (
+
+    SELECT
+        o.city_clean,
+
+        COUNT(*) AS night_orders,
+
+        SUM(
+            ((o.gmv_paise - o.discount_paise) / 100.0)
+            * 0.22
+            + o.delivery_fee
+            - r.rider_cost_per_order
+            - 7.0
+        ) AS cm_before_fixed
+
+    FROM orders AS o
+
+    LEFT JOIN rider_cost AS r
+        ON o.order_hour = r.hour
+
+    WHERE o.is_post_launch
+        AND o.is_night
+
+    GROUP BY o.city_clean
+),
+
+city_costs AS (
+
+    SELECT
+        city_clean,
+
+        SUM(night_store_cost) AS total_fixed_cost
+
+    FROM store_nights
+
+    GROUP BY city_clean
+),
+
+city_contribution AS (
+
+    SELECT
+        c.city_clean,
+        o.night_orders,
+        c.total_fixed_cost,
+
+        o.cm_before_fixed
+            - c.total_fixed_cost
+            AS total_contribution,
+
+        (
+            o.cm_before_fixed
+            - c.total_fixed_cost
+        ) / NULLIF(o.night_orders, 0)
+            AS cm_per_order
+
+    FROM city_costs AS c
+
+    LEFT JOIN city_orders AS o
+        ON c.city_clean = o.city_clean
+),
+
+city_ranking AS (
+
+    SELECT
+        *,
+
+        RANK() OVER (
+            ORDER BY cm_per_order ASC NULLS LAST
+        ) AS loss_rank
+
+    FROM city_contribution
+
+    WHERE night_orders > 0
+)
+
+SELECT
+    city_clean,
+    night_orders,
+    total_fixed_cost,
+    total_contribution,
+    cm_per_order,
+    loss_rank
+
+FROM city_ranking
+
+WHERE loss_rank = 1
+
+ORDER BY city_clean",sql/07_lowest_city_margin.sql,2,PASS
+Q08,"What is the night repeat rate: of customers with at least one night order since launch, what % placed 2 or more?",85.72%,"WITH customer_night_orders AS (
+
+    SELECT
+        customer_id,
+
+        COUNT(*) AS night_orders
+
+    FROM orders
+
+    WHERE is_post_launch
+        AND is_night
+        AND customer_id IS NOT NULL
+
+    GROUP BY customer_id
+)
+
+SELECT
+    COUNT(*) AS total_night_customers,
+
+    COUNT(*) FILTER (
+        WHERE night_orders = 1
+    ) AS one_time_customers,
+
+    COUNT(*) FILTER (
+        WHERE night_orders >= 2
+    ) AS repeat_customers,
+
+    SUM(night_orders) AS total_night_orders,
+
+    AVG(night_orders) AS avg_orders_per_customer,
+
+    100.0 * COUNT(*) FILTER (
+        WHERE night_orders >= 2
+    ) / NULLIF(COUNT(*), 0)
+        AS repeat_rate_pct
+
+FROM customer_night_orders",sql/08_night_repeat_rate.sql,3,PASS
+Q09,What is the refund rate (refunded GMV as % of GMV) for night and for day orders since launch?,Night: 2.72% | Day: 1.81%,"SELECT
+    CASE
+        WHEN is_night THEN 'Night'
+        ELSE 'Day'
+    END AS period,
+
+    COUNT(*) AS total_orders,
+
+    COUNT(*) FILTER (
+        WHERE refund_paise > 0
+    ) AS refunded_orders,
+
+    SUM(gmv_paise) / 100.0 AS gross_gmv,
+
+    SUM(refund_paise) / 100.0 AS refunded_gmv,
+
+    SUM(net_gmv_paise) / 100.0 AS net_gmv,
+
+    100.0 * SUM(refund_paise)
+        / NULLIF(SUM(gmv_paise), 0)
+        AS refund_rate_pct
+
+FROM orders
+
+WHERE is_post_launch
+
+GROUP BY is_night
+
+ORDER BY is_night DESC",sql/09_refund_rate.sql,2,PASS
+Q10,How many duplicate order rows did you remove?,"3,702 duplicate rows","SELECT
+    COUNT(*) AS raw_rows,
+
+    COUNT(DISTINCT order_id)
+        AS unique_order_ids,
+
+    COUNT(*) - COUNT(DISTINCT order_id)
+        AS duplicate_rows_removed,
+
+    100.0 * (
+        COUNT(*) - COUNT(DISTINCT order_id)
+    ) / COUNT(*) AS duplicate_rate_pct
+
+FROM raw_orders",sql/10_duplicate_orders.sql,1,PASS
+Q11,How many raw rows have timestamps stamped in UTC?,"102,224 UTC-stamped rows","SELECT
+    COUNT(*) AS raw_rows,
+
+    COUNT(*) FILTER (
+        WHERE RIGHT(created_at, 1) = 'Z'
+    ) AS utc_rows,
+
+    COUNT(*) FILTER (
+        WHERE RIGHT(created_at, 1) <> 'Z'
+    ) AS non_utc_rows,
+
+    100.0 * COUNT(*) FILTER (
+        WHERE RIGHT(created_at, 1) = 'Z'
+    ) / COUNT(*) AS utc_share_pct
+
+FROM raw_orders",sql/11_utc_timestamps.sql,1,PASS
+Q12,"Experiment: how many night orders per assigned user did the free-delivery group and the control group place since launch, and what is the % lift?",Free delivery: 0.746706 | Control: 0.650129 | Lift: +14.8550%,"WITH customer_night_orders AS (
+
+    SELECT
+        customer_id,
+
+        COUNT(*) AS night_orders
+
+    FROM orders
+
+    WHERE is_post_launch
+        AND is_night
+
+    GROUP BY customer_id
+),
+
+assigned_population AS (
+
+    SELECT
+        e.customer_id,
+        e.experiment_group,
+
+        COALESCE(n.night_orders, 0)
+            AS night_orders
+
+    FROM experiment AS e
+
+    LEFT JOIN customer_night_orders AS n
+        ON e.customer_id = n.customer_id
+),
+
+group_metrics AS (
+
+    SELECT
+        experiment_group,
+
+        COUNT(*) AS assigned_users,
+
+        COUNT(*) FILTER (
+            WHERE night_orders > 0
+        ) AS active_night_users,
+
+        COUNT(*) FILTER (
+            WHERE night_orders = 0
+        ) AS zero_order_users,
+
+        SUM(night_orders) AS total_night_orders,
+
+        AVG(night_orders) AS orders_per_assigned_user,
+
+        100.0 * COUNT(*) FILTER (
+            WHERE night_orders > 0
+        ) / COUNT(*) AS activation_rate_pct,
+
+        SUM(night_orders) * 1.0
+            / NULLIF(
+                COUNT(*) FILTER (
+                    WHERE night_orders > 0
+                ),
+                0
+            ) AS orders_per_active_user
+
+    FROM assigned_population
+
+    GROUP BY experiment_group
+),
+
+control_reference AS (
+
+    SELECT
+        orders_per_assigned_user
+            AS control_orders_per_user
+
+    FROM group_metrics
+
+    WHERE experiment_group = 'control'
+)
+
+SELECT
+    g.*,
+
+    g.orders_per_assigned_user
+        - c.control_orders_per_user
+        AS absolute_lift,
+
+    100.0 * (
+        g.orders_per_assigned_user
+        / NULLIF(c.control_orders_per_user, 0)
+        - 1
+    ) AS lift_vs_control_pct
+
+FROM group_metrics AS g
+
+CROSS JOIN control_reference AS c
+
+ORDER BY
+    CASE
+        WHEN g.experiment_group = 'free_delivery'
+            THEN 1
+        ELSE 2
+    END",sql/12_free_delivery_experiment.sql,7,PASS

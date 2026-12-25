@@ -1,0 +1,13 @@
+﻿question_id,sql_registered,result_registered,result_rows,result_columns,sql_characters
+Q01,True,True,1,1,52
+Q02,True,True,4,3,368
+Q03,True,True,1,3,230
+Q04,True,True,2,3,236
+Q05,True,True,2,5,508
+Q06,True,True,2,8,1419
+Q07,True,True,1,6,1430
+Q08,True,True,1,6,681
+Q09,True,True,2,7,505
+Q10,True,True,1,4,282
+Q11,True,True,1,4,326
+Q12,True,True,2,10,1828

@@ -1,0 +1,13 @@
+﻿question_id,total_checks,passed_checks,failed_checks,status
+Q01,1,1,0,PASS
+Q02,8,8,0,PASS
+Q03,1,1,0,PASS
+Q04,2,2,0,PASS
+Q05,2,2,0,PASS
+Q06,2,2,0,PASS
+Q07,2,2,0,PASS
+Q08,3,3,0,PASS
+Q09,2,2,0,PASS
+Q10,1,1,0,PASS
+Q11,1,1,0,PASS
+Q12,7,7,0,PASS
