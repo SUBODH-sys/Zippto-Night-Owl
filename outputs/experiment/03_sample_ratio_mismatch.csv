@@ -1,0 +1,2 @@
+test,total_assigned,chi_square_statistic,degrees_of_freedom,p_value,significance_level,decision
+Chi-square goodness-of-fit,42000,0.9146666666666666,1,0.33887923920748797,0.05,No significant SRM

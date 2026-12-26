@@ -1,0 +1,3 @@
+experiment_group,assigned_users,night_orders,total_gmv,total_delivery_fee,total_net_revenue,total_variable_cost,total_cm_before_fixed,cm_per_assigned_user,cm_per_order,delivery_fee_per_order
+control,20902,13589,6448561.05,339725.0,1725602.9902000001,883285.0,842317.9902,40.298439871782605,61.98528149238354,25.0
+free_delivery,21098,15754,7491593.21,0.0,1610978.5802,1024010.0,586968.5802,27.821053189875816,37.25838391519614,0.0

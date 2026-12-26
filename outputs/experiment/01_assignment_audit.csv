@@ -1,0 +1,10 @@
+metric,value
+Total assignment rows,42000
+Unique assigned customers,42000
+Duplicate customer IDs (excess rows),0
+Missing customer IDs,0
+Missing experiment groups,0
+Missing assignment dates,0
+Unexpected experiment groups,0
+Customers in multiple groups,0
+Unique assignment dates,1

@@ -1,0 +1,31 @@
+category,check,status
+Assignment,"42,000 assigned customers",PASS
+Assignment,Unique customer assignments,PASS
+Assignment,No missing assignment values,PASS
+Assignment,Exactly two expected groups,PASS
+Assignment,All assignments dated at launch,PASS
+Randomisation,No significant sample ratio mismatch,PASS
+Randomisation,All eight baseline features evaluated,PASS
+Randomisation,All baseline absolute SMDs below 0.10,PASS
+Demand,All assigned customers retained,PASS
+Demand,"29,343 night orders reconciled",PASS
+Demand,Zero-order users retained,PASS
+Demand,Q12 frequency lift reconciled,PASS
+Demand,Q4 night AOV reconciled,PASS
+Financial,No missing rider costs,PASS
+Financial,M2 contribution before fixed costs reconciled,PASS
+Financial,M2 store fixed costs reconciled,PASS
+Financial,M2 fully loaded contribution reconciled,PASS
+Financial,Control delivery fee matches INR 25,PASS
+Financial,Treatment delivery fee matches INR 0,PASS
+Statistics,Five treatment outcomes available,PASS
+Statistics,All p-values within valid range,PASS
+Statistics,All confidence intervals correctly ordered,PASS
+Statistics,All treatment estimates finite,PASS
+Statistics,"10,000 valid bootstrap replications",PASS
+Novelty,"336,000 customer-week observations",PASS
+Novelty,No duplicate customer-week combinations,PASS
+Novelty,All eight experiment weeks represented,PASS
+Novelty,Weekly order effects reconcile,PASS
+Novelty,Weekly contribution effects reconcile,PASS
+Novelty,Both novelty outcomes evaluated,PASS

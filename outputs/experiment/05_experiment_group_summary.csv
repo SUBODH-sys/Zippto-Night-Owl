@@ -1,0 +1,3 @@
+experiment_group,assigned_users,converted_users,conversion_rate,total_night_orders,orders_per_user,total_night_gmv,conversion_pct,zero_order_users
+control,20902,4426,0.2117500717634676,13589,0.6501291742416994,6448561.05,21.17500717634676,16476
+free_delivery,21098,4542,0.21528106929566784,15754,0.74670584889563,7491593.21,21.528106929566786,16556

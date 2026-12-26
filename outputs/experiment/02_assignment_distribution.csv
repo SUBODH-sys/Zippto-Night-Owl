@@ -1,0 +1,3 @@
+experiment_group,observed_users,expected_users,observed_pct,expected_pct,deviation_users
+control,20902,21000.0,49.766666666666666,50.0,-98.0
+free_delivery,21098,21000.0,50.23333333333333,50.0,98.0
