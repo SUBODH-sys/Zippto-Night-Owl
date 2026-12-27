@@ -4,6 +4,7 @@ from pathlib import Path
 import pandas as pd
 import plotly.express as px
 import streamlit as st
+from owl_chat import show_chat
 
 st.set_page_config(page_title="Zippto Night Owl | Executive Dashboard",
                    page_icon="🦉", layout="wide")
@@ -26,6 +27,7 @@ if not all(path.exists() for path in FILES):
     st.stop()
 
 orders, calendar, shares, rates = load_data(tuple(p.stat().st_mtime_ns for p in FILES))
+chat_data = orders, calendar, shares, rates
 weeks = {"All weeks": None}
 for number, dates in orders.groupby("experiment_week").order_date:
     weeks[f"Week {number} · {dates.min():%d %b} – {dates.max():%d %b}"] = number
@@ -256,8 +258,10 @@ def show_experiment():
                "pp = percentage points. Tests are two-sided and unadjusted for multiple outcomes.")
 
 
-operations, experiment_tab = st.tabs(["Operations", "Free Delivery Experiment"])
+operations, experiment_tab, chat_tab = st.tabs(["Operations", "Free Delivery Experiment", "Ask the Data"])
 with operations:
     show_operations()
 with experiment_tab:
     show_experiment()
+with chat_tab:
+    show_chat(chat_data, (city, band, week, group, store), ROOT)
