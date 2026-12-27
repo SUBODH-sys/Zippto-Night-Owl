@@ -1,234 +1,120 @@
-# Zippto-Night-Owl
+![Zippto Night Owl · India AI Open, Round 2 · Midnight delivery across four cities, 16 stores and eight weeks](docs/night_owl_banner.svg)
 
-| Folder | Purpose |
-|---|---|
-| `Dataset/` | Original, untouched dataset |
-| `notebooks/` | Exploration, cleaning and statistical analysis |
-| `sql/` | SQL queries for all 12 business questions |
-| `src/` | Reusable Python scripts |
-| `dashboard/` | Interactive Streamlit dashboard |
-| `reports/` | Final analytical report and CFO memo |
-| `reports/figures/` | Exported charts and visualizations |
-| `outputs/` | Generated analytical results |
-| `docs/` | Methodology, assumptions and AI judgment log |
-| `tests/` | Data validation and calculation tests |
+**[Open live dashboard](https://night-owl-dashboard.streamlit.app/)** · **[Read the 14-page report](reports/analytical_report.pdf)** · **[One-page CFO memo](reports/cfo_memo.pdf)** · **[12 answers with SQL](outputs/business_questions/01_verified_answer_table.csv)**
 
+# Should Zippto expand midnight delivery?
 
----
+**Restore the ₹25 delivery fee and pause expansion.** Customers placed 29,343 night orders in eight weeks. Each order contributed ₹48.71 after rider and packaging costs, but keeping stores open cost ₹70.23 per order. Only **one of 16 stores** covered its night operating costs.
 
-## Project Overview
+| Night contribution | Contribution per night order | Store costs recovered | Extra volume needed to break even |
+|---:|---:|---:|---:|
+| **−₹6.32 lakh** | **−₹21.52** | **69.36%** | **44.18%** |
 
-Zippto Night Owl evaluates the operational and financial
-performance of a night delivery service operating between
-00:00 and 04:00 IST.
+The [break-even estimate](outputs/unit_economics/02_break_even_analysis.csv) assumes unchanged fees, basket mix, costs and capacity. Restoring the fee changes that calculation. Run paid delivery for four weeks in Bengaluru and Mumbai, and review each shift in Hyderabad and Gurugram before renewing the full schedule. Those two cities accounted for [84% of the loss](outputs/unit_economics/03_city_economics.csv).
 
-The analysis investigates customer demand, delivery
-performance, contribution economics, geographic
-profitability and a free-delivery experiment.
+## Did free delivery build a habit?
 
-| Project information | Details |
-|---|---|
-| Hackathon | India AI Open |
-| Track | Data Analyst (Gen AI) |
-| Participation | Individual |
-| Reporting period | 3 August - 22 November 2026 |
-| Night delivery launch | 28 September 2026 |
-| Analytical timezone | Asia/Kolkata |
+The randomised trial included **42,000 assigned customers**, including 33,032 who never ordered at night. The waiver increased orders per customer by **14.85%**, but contribution before shared store costs fell by **₹12.48 per assigned customer** over eight weeks (95% confidence interval for the loss ₹10.80–₹14.16).
 
-## Technology Stack
+![Weekly order lift fell from 36.57% to approximately zero. The right panel shows the absolute difference in orders per assigned customer with 95% confidence intervals.](reports/figures/01_experiment_weekly_novelty.png)
 
-- Python 3.14.7
-- Pandas 3.1.2
-- DuckDB 2.0.1
-- NumPy
-- Jupyter Notebook
-- VS Code
+The [incremental weekly order effect](outputs/experiment/10_novelty_analysis.csv) fell **66%** between the first and last four weeks. The waiver stayed active throughout the trial, so we cannot tell whether the habit would persist after customers started paying again.
 
-## Analytical Pipeline
+## Try the dashboard in one minute
 
-| Stage | Notebook | Purpose |
+Open [Night Owl on Streamlit](https://night-owl-dashboard.streamlit.app/). If the app is asleep, select the wake-up button and allow it to start.
+
+| Tab | Try this | What to look for |
 |---|---|---|
-| M1 | [Data quality audit](notebooks/01_data_quality_audit.ipynb) | Cleaning, reconciliation and analytical dataset preparation |
-| M2 | [Unit economics](notebooks/02_unit_economics.ipynb) | Revenue, costs, profitability and break-even analysis |
-| M3 | [Business questions](notebooks/03_business_questions.ipynb) | Twelve official SQL answers and independent validation |
+| **Operations** | Leave Night, All weeks and All groups selected. Choose Bengaluru → SBEN01. | The city's overall loss of ₹1.77 per order hides a store earning ₹0.25 per order. Even that store lost money in three weeks. |
+| **Free Delivery Experiment** | Compare the week 1 and week 8 lift, then inspect the confidence intervals. | The full trial stays fixed when sidebar filters change. Conversion and basket size were inconclusive. |
+| **Ask the Data** | Reset to All Cities and All stores. Ask “How many orders in Hyderabad in week 8 for free delivery?” | With Night selected, the answer is **298**. The chat shows which filters it applied. |
 
-## Key Findings
+## Evidence by requirement
 
-| Metric | Result |
-|---|---:|
-| Cleaned delivered orders | 316,981 |
-| Post-launch delivered orders | 173,726 |
-| Night delivered orders | 29,343 |
-| Night order share | 16.89% |
-| Night average order value | ₹475.08 |
-| Day average order value | ₹575.30 |
-| Night on-time delivery | 80.31% |
-| Day on-time delivery | 66.58% |
-| Night customer repeat rate | 85.72% |
-| Night contribution per order | −₹21.52 |
-| Day contribution per order | ₹97.17 |
-| Total night contribution | −₹631,513.43 |
-| Fixed cost recovery | 69.36% |
-| Estimated break-even volume growth | 44.18% |
-| Positive contribution stores | 1 of 16 |
-| Free-delivery experiment order lift | +14.8550% |
+**India AI Open · Data Analyst (Gen AI) · Individual submission**
 
-## Business Interpretation
+Source period 3 August–22 November 2026. Launch 28 September. Night orders were placed from 00:00 inclusive to 04:00 exclusive IST.
 
-Night delivery generates positive contribution before
-fixed store operating costs.
+| Requirement | Analysis | Evidence |
+|---|---|---|
+| M1 · Data quality | [Cleaning notebook](notebooks/01_data_quality_audit.ipynb) | [Issue register](outputs/audit/04_data_quality_issues.csv) · [340,249 raw rows to 316,981 deliveries](outputs/audit/03_cleaning_reconciliation.csv) |
+| M2 · Unit economics | [Financial model](notebooks/02_unit_economics.ipynb) | [Night vs day](outputs/unit_economics/01_night_vs_day_economics.csv) · [City × hour band](outputs/unit_economics/08_city_hour_band_economics.csv) · [Store results](outputs/unit_economics/04_store_economics.csv) |
+| M3 · Business questions | [Answer notebook](notebooks/03_business_questions.ipynb) | [12 answers and full query text](outputs/business_questions/01_verified_answer_table.csv) · [Executable SQL](sql/) |
+| M4 · Experiment | [Customer-level analysis](notebooks/04_experiment_analysis.ipynb) | [Baseline balance](outputs/experiment/04_baseline_balance.csv) · [Effects and confidence intervals](outputs/experiment/06_treatment_effects.csv) |
+| M5 · Dashboard | [Live app](https://night-owl-dashboard.streamlit.app/) | [Streamlit code](dashboard/app.py) · [Aggregate data preparation](src/prepare_dashboard_data.py) |
+| M6 · CFO memo | [One-page PDF](reports/cfo_memo.pdf) | [Decision, evidence and risks](reports/cfo_memo.md) |
+| M7 · AI judgment | [AI usage and judgment log](docs/ai_usage_logs.md) | A direct ID join missed every refund. Removing the trailing `-R` in a lookup key matched all 10,005 eligible refunds. |
 
-Observed order density is insufficient to recover the
-full operating cost specified in the official cost sheet.
+## Bonus analyses
 
-The analysis identifies substantial geographic differences.
-Bengaluru operates closest to city-level contribution
-break-even, while Hyderabad records the lowest contribution
-per night order.
+| Question | Finding | Reproduce |
+|---|---|---|
+| Do night users order more during the day? | **3.439 vs 3.437** daytime orders per customer (p = 0.960). Customers chose when to order, so the comparison cannot establish displacement. | [Notebook](notebooks/05_daytime_demand.ipynb) · [Tests](outputs/bonus/02_daytime_comparisons.csv) |
+| How many deliveries should stores plan for? | **14,152 night orders** for 23 November–20 December 2026 under unchanged fees and capacity. Only one backtest covered all four weeks. | [Forecast notebook](notebooks/06_night_demand_forecast.ipynb) · [Backtest](outputs/bonus/03_night_backtest.csv) · [Forecast](outputs/bonus/04_night_forecast.csv) |
+| Can a judge query the data? | The rule-based chat answers supported questions from aggregates, explains scope and needs no API key. | [Chat logic](dashboard/owl_chat.py) · [Regression tests](tests/test_dashboard_chat.py) |
 
-The free-delivery experiment shows higher observed
-ordering frequency in the treatment group. Its incremental
-profitability requires separate evaluation.
+## Reproduce the results
 
-## Analytical Deliverables
+The [full report source](reports/analytical_report.md) includes methods, assumptions and limitations. Run the PowerShell examples from the repository root. The two dependency files pin different PyArrow versions, so use separate environments.
 
-### Data Quality
+<details>
+<summary><strong>Run the dashboard and chat tests with the committed aggregates</strong></summary>
 
-- [Data quality audit outputs](outputs/audit/)
-- [Business configuration](config/business_config.json)
+The app reads [aggregate Parquet files](dashboard/data/), [experiment exports](outputs/experiment/) and [bonus results](outputs/bonus/). No raw orders or credentials are required.
 
-### Unit Economics
+```powershell
+python -m venv venv
+.\venv\Scripts\python.exe -m pip install -r dashboard/requirements.txt
+.\venv\Scripts\python.exe tests/test_dashboard_chat.py
+.\venv\Scripts\python.exe -m streamlit run dashboard/app.py
+```
 
-- [Night vs day economics](outputs/unit_economics/01_night_vs_day_economics.csv)
-- [Break-even analysis](outputs/unit_economics/02_break_even_analysis.csv)
-- [City economics](outputs/unit_economics/03_city_economics.csv)
-- [Store economics](outputs/unit_economics/04_store_economics.csv)
-- [Store break-even analysis](outputs/unit_economics/05_store_break_even.csv)
-- [Financial validation](outputs/unit_economics/06_financial_validation.csv)
-- [M2 validation scorecard](outputs/unit_economics/07_m2_validation_scorecard.csv)
+The test covers 14 prompts, sidebar selection, history length and chat reset.
 
-### Business Questions
+</details>
 
-- [Verified answers and corresponding SQL](outputs/business_questions/01_verified_answer_table.csv)
-- [Independent validation scorecard](outputs/business_questions/02_validation_scorecard.csv)
-- [Question-level validation summary](outputs/business_questions/03_validation_summary.csv)
-- [SQL query registry](outputs/business_questions/04_query_registry.csv)
-- [Executable SQL files](sql/)
+<details>
+<summary><strong>Rebuild all six notebooks from the original dataset</strong></summary>
 
-### AI Usage and Judgment
-
-- [AI usage and analytical judgment log](docs/ai_usage_logs.md)
-
-## Reproducibility
-
-### 1. Prepare the environment
-
-Open PowerShell in the project root.
+Use Windows, Python 3.14 and VS Code Jupyter. Extract the [official v1.1 archive](https://d2ufls9ug2ki79.cloudfront.net/uploaded/1797833337810-zippto_night_owl_v1.1.zip) directly into `Dataset/` with the original filenames. The current checkout excludes the raw files and local processed records.
 
 ```powershell
 python -m venv .venv
-.\.venv\Scripts\Activate.ps1
-python -m pip install -r requirements.txt
-
-
+.\.venv\Scripts\python.exe -m pip install -r requirements.txt
+.\.venv\Scripts\python.exe -m pip check
 ```
 
-### 2. Prepare the original dataset
+1. Select the `.venv` Jupyter kernel. Run [notebooks](notebooks/) **01 through 05** in order, each from a fresh kernel. Notebook 01 creates the processed Parquet files. Notebook 04 uses seed 42 for 10,000 bootstrap samples.
+2. Run `.\.venv\Scripts\python.exe src/prepare_dashboard_data.py` in PowerShell to rebuild the daily aggregates, store calendar and repeat rates.
+3. Run **06** to backtest the forecast using the refreshed daily aggregates.
+4. Compare the regenerated results with the [saved outputs](outputs/). The dashboard reads these results on startup.
 
-Place the original hackathon dataset in the `Dataset/`
-directory using the original filenames and source formats.
+</details>
 
-Required source files:
+<details>
+<summary><strong>Rerun the 12 DuckDB queries and inspect the checks</strong></summary>
 
-| File | Purpose |
-|---|---|
-| `orders.csv` | Raw order transactions |
-| `customers.csv` | Customer reference data |
-| `stores.csv` | Store and night eligibility data |
-| `riders.csv` | Rider reference data |
-| `experiment_assignment.csv` | Free-delivery experiment assignments |
-| `cost_rider_by_hour.csv` | Hourly rider operating costs |
-| `cost_sheet.json` | Official financial assumptions |
-| `questions.md` | Official business questions |
-| `README.md` | Source dataset documentation |
-
-The original dataset is excluded from version control.
-
-### 3. Execute the notebooks
-
-Select the project virtual environment as the Jupyter
-kernel and execute the notebooks in the following order.
-
-1. `notebooks/01_data_quality_audit.ipynb`
-2. `notebooks/02_unit_economics.ipynb`
-3. `notebooks/03_business_questions.ipynb`
-
-Run each notebook sequentially from a fresh kernel.
-
-The first notebook generates the processed Parquet
-datasets required by subsequent analytical stages.
-
-Processed row-level datasets are excluded from version
-control and regenerated through notebook execution.
-
-### 4. Execute the SQL independently
-
-Run `sql/00_setup_views.sql` from the project root
-using DuckDB.
-
-Execute the numbered SQL queries in the same database
-connection after registering the source views.
-
-Example using Python:
+After notebook 01, run this Python block from the repository root using the analysis environment. The setup reads both `Dataset/orders.csv` and the processed Parquet files.
 
 ```python
 from pathlib import Path
 import duckdb
 
-con = duckdb.connect(":memory:")
-
-setup_sql = Path(
-    "sql/00_setup_views.sql"
-).read_text(encoding="utf-8")
-
-con.execute(setup_sql).fetchall()
-
-for sql_file in sorted(Path("sql").glob("*.sql")):
-
-    if sql_file.name.startswith("00_"):
-        continue
-
-    query = sql_file.read_text(encoding="utf-8")
-
-    print(sql_file.name)
-    print(con.execute(query).df())
-
-con.close()
+with duckdb.connect() as con:
+    for path in sorted(Path("sql").glob("*.sql")):
+        result = con.execute(path.read_text(encoding="utf-8"))
+        if not path.name.startswith("00_"):
+            print(path.stem, result.df())
 ```
 
-## Validation Summary
-
-| Validation | Result |
+| Saved scorecard | Checks passed |
 |---|---:|
-| Data quality checks | 22/22 |
-| Processed Parquet round-trip checks | 7/7 |
-| Individual financial comparisons | 1,216,082 |
-| Financial comparison mismatches | 0 |
-| M2 final validation checks | 24/24 |
-| M2 analytical CSV verification | 7/7 |
-| M3 independent validation checks | 32/32 |
-| Business SQL execution verification | 12/12 |
-| M3 CSV verification | 4/4 |
+| [Data quality](outputs/audit/05_validation_scorecard.csv) | 22/22 |
+| [Unit economics](outputs/unit_economics/07_m2_validation_scorecard.csv) | 24/24 |
+| [SQL and Pandas comparisons](outputs/business_questions/02_validation_scorecard.csv) | 32/32 |
+| [Experiment](outputs/experiment/11_m4_validation_scorecard.csv) | 30/30 |
 
-## Analytical Limitations
+The SQL and Pandas checks share the cleaned inputs. Agreement verifies calculation consistency but cannot rule out a shared cleaning error.
 
-- The post-launch observation period covers eight weeks.
-- Break-even scenarios assume unchanged average unit economics.
-- The contribution model includes costs specified in the
-  official business cost sheet.
-- Contribution margin does not represent company-wide
-  accounting profit.
-- Descriptive night-versus-day comparisons do not
-  establish causality.
-- Promotional order lift alone does not establish
-  incremental profitability.
+</details>
